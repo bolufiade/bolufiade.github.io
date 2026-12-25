@@ -1,0 +1,21 @@
+name: Back up content from Supabase
+on:
+  schedule:
+    - cron: "17 9 * * 1,4" # Monday and Thursday
+  workflow_dispatch: {} # adds a "Run workflow" button on GitHub
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/backup.mjs
+      - run: |
+          git config user.name "Content backup"
+          git config user.email "actions@users.noreply.github.com"
+          git add js/backup.js
+          git diff --cached --quiet || (git commit -m "Refresh content backup" && git push)

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowale Olufiade | Portfolio</title>
+<meta name="description" content="Bowale Olufiade is a Management Information Systems student at the University of Houston who builds simple tools that save people time. See his projects, work, research and awards.">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css?v=3">
+<script src="js/sky.js?v=3"></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header id="top">
+  <a class="name" href="#story" data-text="name">Bowale Olufiade</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav id="nav-links" aria-label="Main">
+    <a href="#story">Story</a>
+    <a href="#projects">Projects</a>
+    <a href="#work">Experience</a>
+    <a href="#research">Research</a>
+    <a class="button" data-href="resume" target="_blank" rel="noopener">Résumé</a>
+  </nav>
+</header>
+
+<main>
+  <section id="story" aria-label="My story">
+    <div id="stage">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <canvas id="tree" aria-hidden="true"></canvas>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <img id="portrait" alt="">
+      <div id="lines"></div>
+      <div id="sky-switch">
+        <b id="clock"></b>
+        <button type="button" role="switch" aria-checked="true" aria-label="Match Houston time" title="Match Houston time"><i></i></button>
+      </div>
+      <p id="come-closer">Scroll to come closer</p>
+    </div>
+  </section>
+
+  <section id="wall" aria-labelledby="wall-title">
+    <div class="wall-grid">
+      <div class="wall-intro"><h2 id="wall-title" data-text="photos_title"></h2><p data-text="photos_text"></p><p id="wall-hint" data-text="photos_hint"></p></div>
+      <div id="frames"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="page">
+    <h2 data-text="projects_title"></h2>
+    <p class="lede" data-text="projects_text"></p>
+    <div id="main-project"></div>
+    <div id="new-projects"></div>
+    <div id="more-projects"></div>
+  </section>
+
+  <section id="work" class="page">
+    <h2 data-text="work_title"></h2>
+    <ul id="work-list"></ul>
+  </section>
+
+  <section class="page pair">
+    <div><h2 data-text="skills_title"></h2><dl id="skill-list"></dl></div>
+    <div><h2 data-text="schools_title"></h2><div id="school-list"></div></div>
+  </section>
+
+  <section id="research" class="page pair">
+    <div><h2 data-text="research_title"></h2><p class="lede" data-text="research_text"></p><div id="paper"></div></div>
+    <div><h2 data-text="honors_title"></h2><ul id="award-list"></ul></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <canvas id="end-scene" aria-hidden="true"></canvas>
+  <canvas id="end-tree" aria-hidden="true"></canvas>
+  <div class="end-text">
+    <h2 data-text="end_title"></h2>
+    <p data-text="email"></p>
+    <div class="actions">
+      <a class="button" data-href="email">Email me</a>
+      <a class="text-link" data-href="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="text-link" data-href="github" target="_blank" rel="noopener">GitHub</a>
+      <a class="text-link" data-href="resume" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+  <small>&copy; 2026 Designed by Bowale Olufiade</small>
+</footer>
+
+<dialog id="viewer"><button type="button">Close</button><img alt=""><div><h3></h3><p></p></div></dialog>
+
+<dialog id="reader" aria-label="Project story"><button id="reader-close" type="button">Close</button><div id="reader-body"></div></dialog>
+
+<script src="js/config.js?v=3"></script>
+<script src="js/backup.js?v=3"></script>
+<script src="js/db.js?v=3"></script>
+<script src="js/scene.js?v=3"></script>
+<script src="js/tree.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
