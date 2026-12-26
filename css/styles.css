@@ -59,7 +59,9 @@ a{color:inherit} :focus-visible{outline:3px solid var(--gold);outline-offset:4px
 #sky-switch button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 6px;border-radius:99px}
 #sky-switch i{width:44px;height:26px;border-radius:99px;background:#7F8FA8;position:relative;transition:background-color .2s} #sky-switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#060B13;transition:translate .2s}
 #sky-switch [aria-checked=true] i{background:var(--gold)} #sky-switch [aria-checked=true] i::after{translate:18px 0}
-#come-closer{position:absolute;right:12vw;bottom:26px;font-size:1.05rem;color:var(--stage-ink);transition:opacity .3s,visibility .3s} #come-closer{white-space:nowrap;background:var(--pill);padding:9px 18px;border-radius:99px}.narrow #come-closer{display:none}
+#scroll-more{position:absolute;left:50%;translate:-50%;bottom:calc(100lvh - 100svh + 32px);font-size:1.05rem;color:var(--stage-ink);white-space:nowrap;background:var(--pill);padding:9px 18px;border-radius:99px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#scroll-more.show{opacity:1;visibility:visible;transition-duration:.9s}
+.narrow #scroll-more{bottom:calc(100lvh - 100svh + 12px);font-size:1rem;padding:6px 16px} .narrow #sky-switch{bottom:calc(100lvh - 100svh + 58px)}
 .away{opacity:0;visibility:hidden}
 
 /* ---------- Photo wall ---------- */
@@ -123,6 +125,6 @@ button.photo:hover .frame{translate:0 -5px;box-shadow:0 22px 34px var(--shadow)}
 }
 @media (max-height:520px) and (min-aspect-ratio:13/10){
   .line{top:56%;width:45vw} .line h1{font-size:min(12svh,7vw)} .line h2,.line.long h2{font-size:clamp(1.45rem,7.6svh,2.4rem)} .line p,.line.long p{font-size:clamp(.95rem,4svh,1.15rem);line-height:1.36;margin-top:.6em;max-width:none}
-  #sky-switch{bottom:14px} #come-closer{bottom:14px} .end-text{top:78px} .end-text h2{font-size:2.2rem} #contact{height:480px}
+  #sky-switch{bottom:14px} #scroll-more{bottom:20px;left:auto;right:6.6vw;translate:none} .end-text{top:78px} .end-text h2{font-size:2.2rem} #contact{height:480px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,*::details-content{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

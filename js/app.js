@@ -114,9 +114,9 @@ let W, H, D, narrow, unit, cams, art = {}, look = Sky.look(), bits = [], pos = 0
 function buildCams() {
   const F = { x: 1015, y: 521 };
   // on phones and tablets, keep the whole house below the hello
-  const hello = blocks[0].offsetTop + blocks[0].offsetHeight, room0 = H - safeBottom() - 62 - hello - 34;
+  const hello = blocks[0].offsetTop + blocks[0].offsetHeight, room0 = H - safeBottom() - 88 - hello - 34;
   const wide = narrow
-    ? { s: Math.min(W / 732, Math.max(room0, 90) / 484), at: s => [W / 2 + (F.x - 1165) * s, H - safeBottom() - 62 + (F.y - 900) * s] }
+    ? { s: Math.min(W / 732, Math.max(room0, 90) / 484), at: s => [W / 2 + (F.x - 1165) * s, H - safeBottom() - 88 + (F.y - 900) * s] }
     : { s: Math.min(Math.max(W / 1600, H / 900), H / 760), at: s => [W / 2 + (F.x - 800) * s, H + (F.y - 900) * s] };
   const [x0, y0] = wide.at(wide.s), S = wide.s;
   const b = blocks[blocks.length - 1], textEnd = b.offsetTop + b.offsetHeight;
@@ -223,7 +223,7 @@ function place(p) {
   const s = cam.s / D, k = 24 * s / finalBox.w, o = smooth(n - 1.6, n - 1.2, p);
   portrait.style.opacity = o; portrait.style.visibility = o < .01 ? "hidden" : "visible";
   portrait.style.transform = `translate3d(${cam.ox / D + 1003 * s}px,${cam.oy / D + 503 * s}px,0) scale(${k})`;
-  $("#sky-switch").classList.toggle("away", p > .5); $("#come-closer").classList.toggle("away", p > .3);
+  $("#sky-switch").classList.toggle("away", p > .5);
 }
 // if a computer struggles to keep up, draw a little less sharply so scrolling stays smooth
 let running = false, slow = 0;
@@ -244,6 +244,15 @@ function tick(now, once) {
 new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(tick); }, { rootMargin: "10%" }).observe(stage);
 const topBar = () => $("#top").classList.toggle("solid", story.getBoundingClientRect().bottom < H - 24);
 addEventListener("scroll", topBar, { passive: true });
+
+/* ---------- "Scroll to See More" ---------- */
+// fades in after 3 seconds of no scrolling at the top, and leaves as soon as you scroll
+let waiting;
+function waitForScroll() {
+  clearTimeout(waiting); $("#scroll-more").classList.remove("show");
+  if (target() < .3) waiting = setTimeout(() => $("#scroll-more").classList.add("show"), 3000);
+}
+addEventListener("scroll", waitForScroll, { passive: true });
 
 /* ---------- Playing with the tree ---------- */
 let endRunning = false, endLast = 0;
@@ -270,6 +279,6 @@ setInterval(refresh, 15000); document.addEventListener("visibilitychange", () =>
 
 let rt, lastW = 0;
 addEventListener("resize", () => { if (innerWidth === lastW && narrow) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(resize, 80); });
-lastW = innerWidth; document.documentElement.dataset.season = look.season; resize(); refresh(); document.fonts.ready.then(resize);
+lastW = innerWidth; document.documentElement.dataset.season = look.season; resize(); refresh(); waitForScroll(); document.fonts.ready.then(resize);
 Data.update(content, d => { render(d); resize(); });
 }
