@@ -1,8 +1,10 @@
 /* Works out the season and time of day in Houston (Central Time).
    Everyone sees the same sky, wherever they are.
-   Switched off, the page stays on the navy blue night look.       */
+   Switch it off and you see the opposite: day turns to night, and
+   night turns to a sunset. The season always stays the real one.   */
 const Sky = (() => {
   const KEY = "match-houston-time", LAT = 29.76, WEST = 95.37;
+  const OPPOSITE = { day: "night", evening: "day", night: "evening" };
   let synced = true;
   try { synced = localStorage.getItem(KEY) !== "off"; } catch (e) {}
 
@@ -33,7 +35,7 @@ const Sky = (() => {
   }
   return {
     real, sun,
-    look(now) { const r = real(now); return Sky.override || (synced ? r : { season: r.season, time: "night" }); },
+    look(now) { const r = real(now); return Sky.override || (synced ? r : { season: r.season, time: OPPOSITE[r.time] }); },
     clock: (now = new Date()) => now.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }),
     get synced() { return synced; },
     set synced(v) { synced = v; try { localStorage.setItem(KEY, v ? "on" : "off"); } catch (e) {} },

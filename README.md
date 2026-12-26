@@ -2,7 +2,7 @@
 
 Live here: https://bolufiade.github.io
 
-You scroll up to a house, come inside, and get to know me. The season and time of day match Houston, and you can touch the tree.
+You scroll up to a house, come inside, and get to know me. The season and time of day match Houston, and you can touch the tree. Turn the switch off to see the opposite time of day.
 
 Built with HTML, CSS and JavaScript. The words, photos and project stories come from Supabase.
 
