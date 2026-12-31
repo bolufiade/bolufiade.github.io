@@ -1,7 +1,7 @@
 /* A copy of everything in Supabase, used only when Supabase can't be reached.
    Don't edit this by hand. Edit in Supabase, and this file is refreshed for you. */
 const BACKUP = {
-  "saved": 1798488113672,
+  "saved": 1798737245512,
   "site_text": [
     {
       "key": "name",
